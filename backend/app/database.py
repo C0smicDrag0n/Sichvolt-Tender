@@ -4,10 +4,15 @@ SQLite database layer for SichVolt Tender Intelligence.
 from __future__ import annotations
 import json
 import sqlite3
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-DB_PATH = Path(__file__).resolve().parent.parent / "sichvolt_tenders.db"
+DB_PATH = (
+    Path("/tmp/sichvolt_tenders.db")
+    if os.environ.get("VERCEL")
+    else Path(__file__).resolve().parent.parent / "sichvolt_tenders.db"
+)
 
 
 def get_conn() -> sqlite3.Connection:
