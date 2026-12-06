@@ -20,7 +20,11 @@ import {
   Zap,
 } from "lucide-react";
 
-const API_BASE = "";
+const API_BASE =
+  typeof window !== "undefined" &&
+  (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+    ? "http://127.0.0.1:8000"
+    : "";
 
 interface Tender extends BentoTender {
   external_id: string;
@@ -251,9 +255,9 @@ export default function SichVoltDashboard() {
   ];
 
   return (
-    <div className="flex min-h-screen bg-neutral-950 text-neutral-100">
-      {/* Left Sidebar Navigation */}
-      <aside className="hidden w-56 shrink-0 flex-col justify-between border-r border-neutral-800/80 bg-neutral-950 p-4 md:flex">
+    <div className="flex h-screen overflow-hidden bg-neutral-950 text-neutral-100">
+      {/* Left Sidebar Navigation (Fixed, Non-Scrollable) */}
+      <aside className="hidden h-screen w-56 shrink-0 flex-col justify-between border-r border-neutral-800/80 bg-neutral-950 p-4 md:flex">
         <div className="space-y-6">
           <div className="flex items-center gap-2.5 px-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600 text-white">
@@ -295,8 +299,8 @@ export default function SichVoltDashboard() {
         </div>
       </aside>
 
-      {/* Main Content Area */}
-      <div className="flex-1 min-w-0">
+      {/* Main Content Area (Scrollable) */}
+      <div className="h-screen flex-1 min-w-0 overflow-y-auto">
         <header className="sticky top-0 z-20 flex items-center justify-between border-b border-neutral-800/80 bg-neutral-950/85 px-4 py-3 backdrop-blur sm:px-6">
           <div className="flex items-center gap-2">
             <h1 className="text-sm font-semibold text-white capitalize">
@@ -347,6 +351,46 @@ export default function SichVoltDashboard() {
                 stats={stats}
                 onSelectTender={(t) => openTenderModal(t as Tender)}
               />
+              <div className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-2.5">
+                <div className="relative flex-1 min-w-[200px]">
+                  <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-neutral-500" />
+                  <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search tenders, IEC 60309, shore power..."
+                    className="w-full rounded-lg border border-neutral-800 bg-neutral-950 pl-8 pr-3 py-1.5 text-xs text-neutral-100 placeholder:text-neutral-500 focus:border-red-500/60 focus:outline-none"
+                  />
+                </div>
+                <select
+                  value={buFilter}
+                  onChange={(e) => setBuFilter(e.target.value)}
+                  className="rounded-lg border border-neutral-800 bg-neutral-950 px-3 py-1.5 text-xs text-neutral-300"
+                >
+                  <option value="ALL">All Units</option>
+                  <option value="BU1">BU1: Plugs & Sockets</option>
+                  <option value="BU2">BU2: SS Enclosures</option>
+                  <option value="BU3">BU3: Hazardous LED</option>
+                </select>
+                <select
+                  value={sectorFilter}
+                  onChange={(e) => setSectorFilter(e.target.value)}
+                  className="rounded-lg border border-neutral-800 bg-neutral-950 px-3 py-1.5 text-xs text-neutral-300"
+                >
+                  {SECTORS.map((s) => (
+                    <option key={s} value={s}>{s === "ALL" ? "All Sectors" : s}</option>
+                  ))}
+                </select>
+                <select
+                  value={regionFilter}
+                  onChange={(e) => setRegionFilter(e.target.value)}
+                  className="rounded-lg border border-neutral-800 bg-neutral-950 px-3 py-1.5 text-xs text-neutral-300"
+                >
+                  {REGIONS.map((r) => (
+                    <option key={r} value={r}>{r === "ALL" ? "All Regions" : r}</option>
+                  ))}
+                </select>
+              </div>
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <h2 className="text-xs font-medium uppercase tracking-widest text-neutral-400">
