@@ -49,6 +49,8 @@ SICHVOLT_PROFILE = {
                 "crane power connector", "medium voltage connector", "heavy duty connector",
                 "200a", "250a", "320a", "400a", "500a", "7.2 kv", "12 kv", "125a", "63a",
                 "receptacle", "interlocked socket", "shore connection",
+                "plug", "socket", "connector", "switchgear", "power distribution",
+                "substation", "electrification", "feeder", "electrical supply",
             ],
         },
         {
@@ -75,6 +77,8 @@ SICHVOLT_PROFILE = {
                 "atex enclosure", "iecex enclosure", "peso", "cmri", "control cabinet",
                 "instrumentation enclosure", "weatherproof enclosure", "nema 4x",
                 "electrical enclosure", "ss316", "ss304",
+                "enclosure", "cabinet", "control panel", "distribution board", "panel board",
+                "stainless steel", "metering box",
             ],
         },
         {
@@ -94,6 +98,7 @@ SICHVOLT_PROFILE = {
                 "zone 1", "zone 2", "atex led", "iecex led", "industrial led lighting",
                 "floodlight", "well glass", "bulkhead", "high bay", "25w", "40w", "60w", "80w", "100w",
                 "ex-proof light", "mining light", "port lighting", "refinery lighting",
+                "led", "lighting", "luminaire", "luminaires", "illumination", "street light",
             ],
         },
     ],
